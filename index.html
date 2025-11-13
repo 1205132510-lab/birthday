@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爸爸，生日快乐！</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #fff8f0 0%, #fef5e7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background: url('birthday_hero.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .birthday-date {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .play-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a56, #ff6b35);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            color: #333;
+        }
+
+        .music-title {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .music-artist {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .content-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2rem;
+            text-align: center;
+            color: #8b4513;
+            margin-bottom: 3rem;
+        }
+
+        .photo-gallery {
+            margin-bottom: 60px;
+        }
+
+        .photo-frame {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .photo-upload {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-upload:hover {
+            border-color: #ff6b35;
+            background: #fff8f0;
+        }
+
+        .blessing-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .blessing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blessing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9a56, #ff6b35, #ffd93d);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            color: #8b4513;
+            margin-bottom: 15px;
+        }
+
+        .card-content {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .wish-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .wish-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .wish-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .wish-button {
+            background: linear-gradient(135deg, #ff9a56, #ff6b35);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wish-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-balloon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .footer {
+            background: #8b4513;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .content-section {
+                padding: 40px 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-balloon" style="top: 10%; left: 10%;">🎈</div>
+        <div class="floating-balloon" style="top: 20%; right: 15%; animation-delay: -2s;">🎂</div>
+        <div class="floating-balloon" style="top: 60%; left: 20%; animation-delay: -4s;">🎉</div>
+        <div class="floating-balloon" style="top: 80%; right: 10%; animation-delay: -1s;">⭐</div>
+        <div class="floating-balloon" style="top: 40%; right: 30%; animation-delay: -3s;">🎁</div>
+    </div>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">爸爸，生日快乐！</h1>
+            <p class="hero-subtitle">愿您健康长寿，幸福安康</p>
+            <div class="birthday-date">1971.11.11 - 今日 · 爱您永远</div>
+            
+            <div class="music-player">
+                <button class="play-button" id="playButton">▶</button>
+                <div class="music-info">
+                    <div class="music-title">生日快乐歌</div>
+                    <div class="music-artist">献给最亲爱的爸爸</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="content-section">
+        <div class="photo-gallery">
+            <h2 class="section-title">美好时光</h2>
+
+
+
+        </div>
+
+        <div class="blessing-cards">
+            <h2 class="section-title">深深祝福</h2>
+            
+            <div class="blessing-card">
+                <div class="card-icon">🎂</div>
+                <h3 class="card-title">健康长寿</h3>
+                <p class="card-content">
+                    亲爱的爸爸，愿您身体健康，长命百岁。感谢您一直以来的辛勤付出和无私关爱，
+                    您的健康就是我们全家最大的幸福。愿每一天都充满活力与快乐！
+                </p>
+            </div>
+
+            <div class="blessing-card">
+                <div class="card-icon">😊</div>
+                <h3 class="card-title">幸福安康</h3>
+                <p class="card-content">
+                    愿您的生活如春日暖阳般温馨，如夏日繁花般绚烂，
+                    如秋日硕果般丰盛，如冬日雪花般纯净。每一天都充满欢声笑语！
+                </p>
+            </div>
+
+            <div class="blessing-card">
+                <div class="card-icon">🌟</div>
+                <h3 class="card-title">梦想成真</h3>
+                <p class="card-content">
+                    爸爸，您一直是我们家的顶梁柱，现在该是您享受生活的时光了。
+                    愿您的所有梦想都能实现，愿您的笑容永远灿烂如花！
+                </p>
+            </div>
+
+            <div class="blessing-card">
+                <div class="card-icon">💝</div>
+                <h3 class="card-title">感恩有您</h3>
+                <p class="card-content">
+                    感谢您用宽厚的肩膀为我们遮风挡雨，用深沉的爱陪伴我们成长。
+                    您的智慧和善良是我们一生的财富，愿爱永远围绕着您！
+                </p>
+            </div>
+        </div>
+
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-text">
+            制作 with ❤️ for 赵秀强先生<br>
+            2025 生日快乐 · 永远爱您
+        </div>
+    </footer>
+
+    <script>
+        // 生日快乐歌音频（使用Web Audio API创建简单的旋律）
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let isPlaying = false;
+
+        // 生日快乐歌音符序列
+        const notes = [
+            {freq: 523.25, duration: 0.5}, // C5
+            {freq: 523.25, duration: 0.5}, // C5
+            {freq: 587.33, duration: 1},   // D5
+            {freq: 523.25, duration: 1},   // C5
+            {freq: 698.46, duration: 1},   // F5
+            {freq: 659.25, duration: 2},   // E5
+            {freq: 523.25, duration: 0.5}, // C5
+            {freq: 523.25, duration: 0.5}, // C5
+            {freq: 587.33, duration: 1},   // D5
+            {freq: 523.25, duration: 1},   // C5
+            {freq: 783.99, duration: 1},   // G5
+            {freq: 698.46, duration: 2},   // F5
+        ];
+
+        let currentNote = 0;
+        let playInterval;
+
+        function playBirthdaySong() {
+            if (isPlaying) {
+                stopBirthdaySong();
+                return;
+            }
+
+            isPlaying = true;
+            document.getElementById('playButton').textContent = '⏸';
+            
+            function playNextNote() {
+                if (!isPlaying || currentNote >= notes.length) {
+                    currentNote = 0;
+                    if (!isPlaying) return;
+                }
+
+                const note = notes[currentNote];
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + note.duration);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + note.duration);
+
+                currentNote++;
+                
+                if (currentNote >= notes.length) {
+                    currentNote = 0;
+                }
+            }
+
+            playInterval = setInterval(playNextNote, 250);
+        }
+
+        function stopBirthdaySong() {
+            isPlaying = false;
+            document.getElementById('playButton').textContent = '▶';
+            if (playInterval) {
+                clearInterval(playInterval);
+            }
+        }
+
+        // 播放按钮事件
+        document.getElementById('playButton').addEventListener('click', playBirthdaySong);
+
+        // 文件上传处理
+        function handleFileSelect(event, photoNumber) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = document.getElementById(`photoContainer${photoNumber}`);
+                    container.innerHTML = `
+                        <img src="${e.target.result}" alt="照片" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 发送祝福
+        function sendWish() {
+            const wishText = document.querySelector('.wish-input').value;
+            if (wishText.trim()) {
+                alert('祝福已发送！爸爸一定会很感动的 ❤️\n\n您的祝福：' + wishText);
+                document.querySelector('.wish-input').value = '';
+            } else {
+                alert('请先写下您的祝福哦 😊');
+            }
+        }
+
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hero区域动画
+            anime({
+                targets: '.hero-title',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutQuad',
+                delay: 500
+            });
+
+            anime({
+                targets: '.hero-subtitle',
+                translateY: [30, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutQuad',
+                delay: 800
+            });
+
+            anime({
+                targets: '.music-player',
+                scale: [0.8, 1],
+                opacity: [0, 1],
+                duration: 600,
+                easing: 'easeOutBack',
+                delay: 1200
+            });
+
+            // 滚动动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            translateY: [50, 0],
+                            opacity: [0, 1],
+                            duration: 800,
+                            easing: 'easeOutQuad'
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            // 观察所有卡片
+            document.querySelectorAll('.blessing-card, .photo-frame').forEach(card => {
+                observer.observe(card);
+            });
+
+            // 平滑滚动
+            document.querySelector('.scroll-indicator').addEventListener('click', function() {
+                document.querySelector('.content-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 添加触摸反馈
+        document.querySelectorAll('.play-button, .wish-button, .photo-upload').forEach(element => {
+            element.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            element.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
