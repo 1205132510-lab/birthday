@@ -25,7 +25,8 @@
         .hero-section {
             position: relative;
             height: 100vh;
-            background: url('birthday_hero.png') center/cover;
+            background: url('birthday_hero.png') center/contain no-repeat;
+            background-color: #fef5e7;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -420,7 +421,7 @@
 
     <footer class="footer">
         <div class="footer-text">
-            制作 with ❤️ for 赵秀强先生<br>
+            制作 with 赵毅超 for 赵秀强先生<br>
             2025 生日快乐 · 永远爱您
         </div>
     </footer>
@@ -430,20 +431,33 @@
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
         let isPlaying = false;
 
-        // 生日快乐歌音符序列
+        // 经典生日快乐歌音符序列
         const notes = [
+            {freq: 523.25, duration: 0.5}, // C5 - Happy
             {freq: 523.25, duration: 0.5}, // C5
-            {freq: 523.25, duration: 0.5}, // C5
-            {freq: 587.33, duration: 1},   // D5
+            {freq: 587.33, duration: 1},   // D5 - Birthday
             {freq: 523.25, duration: 1},   // C5
-            {freq: 698.46, duration: 1},   // F5
-            {freq: 659.25, duration: 2},   // E5
+            {freq: 698.46, duration: 1},   // F5 - to
+            {freq: 659.25, duration: 2},   // E5 - You
+            {freq: 523.25, duration: 0.5}, // C5 - Happy
             {freq: 523.25, duration: 0.5}, // C5
-            {freq: 523.25, duration: 0.5}, // C5
-            {freq: 587.33, duration: 1},   // D5
+            {freq: 587.33, duration: 1},   // D5 - Birthday
             {freq: 523.25, duration: 1},   // C5
-            {freq: 783.99, duration: 1},   // G5
-            {freq: 698.46, duration: 2},   // F5
+            {freq: 783.99, duration: 1},   // G5 - dear
+            {freq: 698.46, duration: 2},   // F5 - [Name]
+            {freq: 523.25, duration: 0.5}, // C5 - Happy
+            {freq: 523.25, duration: 0.5}, // C5
+            {freq: 1046.50, duration: 1},  // C6 - Birthday
+            {freq: 880.00, duration: 1},   // A5
+            {freq: 698.46, duration: 1},   // F5 - to
+            {freq: 659.25, duration: 1},   // E5
+            {freq: 587.33, duration: 2},   // D5 - You
+            {freq: 987.77, duration: 0.5}, // Bb5 - Happy
+            {freq: 987.77, duration: 0.5}, // Bb5
+            {freq: 880.00, duration: 1},   // A5 - Birthday
+            {freq: 698.46, duration: 1},   // F5 - to
+            {freq: 783.99, duration: 1},   // G5 - You
+            {freq: 698.46, duration: 3},   // F5 - (end)
         ];
 
         let currentNote = 0;
